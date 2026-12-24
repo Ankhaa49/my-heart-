@@ -1,0 +1,89 @@
+
+<!DOCTYPE html>
+<html lang="mn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MY HEART ❤️</title>
+<style>
+*{box-sizing:border-box}
+body{
+ margin:0;
+ font-family:Arial,sans-serif;
+ background:linear-gradient(135deg,#ffb6c9,#ff4f81);
+ color:white;text-align:center;
+}
+header{padding:35px 15px}
+h1{font-size:45px;margin:5px}
+main{
+ background:white;color:#d93668;
+ width:90%;max-width:450px;
+ margin:15px auto;padding:25px;
+ border-radius:25px;
+ box-shadow:0 8px 25px #a52b5033;
+}
+input,textarea{
+ width:100%;padding:14px;
+ margin:8px 0;border:1px solid #ffc0d0;
+ border-radius:12px;font-size:15px;
+}
+button{
+ background:#ff4778;color:white;
+ border:0;padding:14px 22px;
+ border-radius:12px;font-size:16px;
+ cursor:pointer;margin:8px;
+}
+.price{font-size:28px;font-weight:bold}
+.note{color:#999;font-size:13px}
+footer{padding:25px}
+</style>
+</head>
+<body>
+
+<header>
+<h1>MY HEART ❤️</h1>
+<p>Сэтгэлийн үгээ хайртай хүндээ илгээ</p>
+</header>
+
+<main>
+<h2>💌 Захидал бичих</h2>
+
+<input id="sender" placeholder="Таны нэр">
+<input id="receiver" placeholder="Хүлээн авагчийн нэр">
+
+<textarea id="message" rows="6"
+placeholder="Зүрх сэтгэлийн үгээ бичээрэй..."></textarea>
+
+<p class="price">2,500₮</p>
+<p>Нэг захидлын үнэ</p>
+
+<button onclick="sendLetter()">
+Захидал илгээх ❤️
+</button>
+
+<p class="note">
+Төлбөрийн систем холбогдсоны дараа захидал илгээгдэнэ.
+</p>
+</main>
+
+<footer>
+© 2026 MY HEART ❤️
+</footer>
+
+<script>
+function sendLetter(){
+ const sender=document.getElementById("sender").value.trim();
+ const receiver=document.getElementById("receiver").value.trim();
+ const message=document.getElementById("message").value.trim();
+
+ if(!sender || !receiver || !message){
+  alert("Бүх хэсгийг бөглөнө үү ❤️");
+  return;
+ }
+
+ alert("Таны захидал бэлэн боллоо! ❤️\nТөлбөрийн систем хараахан холбогдоогүй байна.");
+}
+</script>
+
+</body>
+</html>
