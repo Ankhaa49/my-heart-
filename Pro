@@ -1,0 +1,219 @@
+
+<!DOCTYPE html>
+<html lang="mn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MY HEART ❤️</title>
+<style>
+*{box-sizing:border-box}
+body{
+ margin:0;
+ font-family:Arial,sans-serif;
+ color:#76334e;
+ background:linear-gradient(135deg,#ffe0eb,#fff6fa);
+}
+header{
+ text-align:center;
+ padding:45px 15px;
+ background:linear-gradient(135deg,#f58caf,#f9b8d0);
+ color:white;
+}
+header h1{font-size:42px;margin:0}
+header p{font-size:15px}
+nav{
+ display:flex;justify-content:center;gap:18px;
+ padding:15px;flex-wrap:wrap;background:white;
+}
+nav a{color:#df6090;text-decoration:none;font-weight:bold}
+main{max-width:720px;margin:25px auto;padding:15px}
+.card{
+ background:white;padding:23px;border-radius:22px;
+ margin-bottom:20px;
+ box-shadow:0 6px 25px #b85d801c;
+}
+h2{text-align:center;color:#df6090}
+label{display:block;margin:14px 0 7px;font-weight:bold}
+input,select,textarea{
+ width:100%;padding:14px;border-radius:12px;
+ border:1px solid #efbfd0;font-size:16px;
+ background:#fffafd;color:#71334d;
+}
+textarea{min-height:140px;resize:vertical}
+button{
+ border:0;padding:14px 18px;border-radius:12px;
+ background:#e96f9b;color:white;font-size:15px;
+ cursor:pointer;margin:6px 3px;
+}
+button:hover{background:#d94e83}
+.secondary{background:#a77b91}
+#preview{
+ white-space:pre-wrap;line-height:1.9;
+ background:#fff4f8;padding:20px;
+ border-radius:15px;min-height:120px;
+}
+footer{text-align:center;padding:30px;color:#b76b8b}
+.heart{text-align:center;font-size:32px}
+</style>
+</head>
+
+<body>
+
+<header>
+<h1>MY HEART ❤️</h1>
+<p>Сэтгэлийн үгсийг хамгийн гоёор илэрхийлье.</p>
+</header>
+
+<nav>
+<a href="#write">Захидал бичих</a>
+<a href="#previewSection">Захидал харах</a>
+<a href="#about">Бидний тухай</a>
+</nav>
+
+<main>
+
+<div class="card" id="write">
+<div class="heart">💌</div>
+<h2>Захидлаа бүтээцгээе</h2>
+
+<label>Захидлын төрөл</label>
+<select id="type">
+<option>❤️ Хайрын захиа</option>
+<option>🌹 Болзооны урилга</option>
+<option>🎂 Төрсөн өдрийн мэндчилгээ</option>
+<option>🥺 Уучлалт гуйх захиа</option>
+<option>💗 Найздаа бичих захиа</option>
+<option>🌸 Талархлын захиа</option>
+<option>💍 Онцгой захиа</option>
+<option>✨ Урам зориг өгөх захиа</option>
+</select>
+
+<label>Хэнд зориулах вэ?</label>
+<input id="to" placeholder="Нэрийг нь бичээрэй">
+
+<label>Хэнээс?</label>
+<input id="from" placeholder="Өөрийн нэр">
+
+<label>Гарчиг</label>
+<input id="subject" placeholder="Чамдаа зориулав...">
+
+<label>Захидлын агуулга</label>
+<textarea id="message" placeholder="Сэтгэлээ нээгээд бичээрэй..."></textarea>
+
+<button onclick="createLetter()">❤️ Захидал үүсгэх</button>
+<button class="secondary" onclick="clearForm()">Арилгах</button>
+</div>
+
+<div class="card" id="previewSection">
+<h2>💖 Таны захидал</h2>
+<div id="preview">Таны захидал энд харагдана...</div>
+
+<button onclick="copyLetter()">📋 Хуулах</button>
+<button onclick="shareLetter()">📤 Хуваалцах</button>
+<button onclick="readLetter()">🔊 Уншуулах</button>
+<button class="secondary" onclick="stopReading()">⏹ Зогсоох</button>
+</div>
+
+<div class="card" id="about">
+<h2>🌷 MY HEART-ийн тухай</h2>
+<p style="text-align:center;line-height:1.8">
+MY HEART бол хайр, нөхөрлөл, талархал болон
+сэтгэлийн үгээ илэрхийлэхэд зориулсан үнэгүй сайт юм.
+</p>
+<div class="heart">💕 💗 💕</div>
+</div>
+
+</main>
+
+<footer>
+MY HEART ❤️<br>
+Хайр бол хамгийн гоё мэдрэмж.
+</footer>
+
+<script>
+let letter="";
+
+function createLetter(){
+ const type=document.getElementById("type").value;
+ const to=document.getElementById("to").value.trim();
+ const from=document.getElementById("from").value.trim();
+ const subject=document.getElementById("subject").value.trim();
+ const message=document.getElementById("message").value.trim();
+
+ if(!to || !message){
+  alert("Хэнд болон захидлын агуулгаа бичээрэй ❤️");
+  return;
+ }
+
+ letter=`${type}
+
+Хэнд: ${to}
+
+${subject}
+
+${message}
+
+Хайртай шүү! ❤️
+
+Хүндэтгэсэн: ${from}`;
+
+ document.getElementById("preview").textContent=letter;
+ document.getElementById("previewSection").scrollIntoView({behavior:"smooth"});
+}
+
+async function copyLetter(){
+ if(!letter){
+  alert("Эхлээд захидлаа үүсгээрэй!");
+  return;
+ }
+ try{
+  await navigator.clipboard.writeText(letter);
+  alert("Захидлаа амжилттай хууллаа! ❤️");
+ }catch(e){
+  alert("Хуулах боломжгүй байна.");
+ }
+}
+
+async function shareLetter(){
+ if(!letter){
+  alert("Эхлээд захидлаа үүсгээрэй!");
+  return;
+ }
+ if(navigator.share){
+  try{
+   await navigator.share({title:"MY HEART ❤️",text:letter});
+  }catch(e){}
+ }else{
+  copyLetter();
+ }
+}
+
+function readLetter(){
+ if(!letter){
+  alert("Эхлээд захидлаа үүсгээрэй!");
+  return;
+ }
+ speechSynthesis.cancel();
+ const speech=new SpeechSynthesisUtterance(letter);
+ speech.lang="mn-MN";
+ speech.rate=0.9;
+ speechSynthesis.speak(speech);
+}
+
+function stopReading(){
+ speechSynthesis.cancel();
+}
+
+function clearForm(){
+ ["to","from","subject","message"].forEach(id=>{
+  document.getElementById(id).value="";
+ });
+ document.getElementById("preview").textContent=
+ "Таны захидал энд харагдана...";
+ letter="";
+ speechSynthesis.cancel();
+}
+</script>
+
+</body>
+</html>
